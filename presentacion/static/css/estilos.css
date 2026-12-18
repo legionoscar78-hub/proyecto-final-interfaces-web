@@ -1,0 +1,74 @@
+/* Estilos únicos de la aplicación (tema oscuro). */
+:root { --fondo: #09090b; --panel: #18181b; --borde: #27272a; --texto: #f4f4f5; --suave: #a1a1aa; --acento: #fafafa;
+        --azul: #3b82f6; --azul-claro: #60a5fa; --azul-oscuro: #1d4ed8; --azul-tenue: rgba(59,130,246,.14);
+        --ok: #4ade80; --mal: #f87171; --aviso: #fbbf24; --radio: 12px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--texto); font: 15px/1.5 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--texto); }
+h1 { font-size: 1.8rem; margin: 0 0 .25rem; } h2 { font-size: 1.1rem; margin: 2rem 0 .75rem; }
+.eyebrow { color: var(--suave); text-transform: uppercase; letter-spacing: .12em; font-size: .72rem; margin: 0; }
+small, .suave { color: var(--suave); }
+
+.barra { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; padding: .7rem 1.5rem; position: sticky; top: 0; z-index: 5;
+         background: linear-gradient(180deg, #0f1a33 0%, #0b1224 100%); border-bottom: 1px solid #1e3a6e;
+         box-shadow: 0 1px 0 rgba(96,165,250,.12) inset, 0 6px 24px -10px rgba(37,99,235,.55); }
+.barra .marca { font-weight: 700; letter-spacing: .01em; text-decoration: none; margin-right: 1rem; color: #e8f0ff; }
+.barra .marca::first-letter { color: var(--azul-claro); }
+.barra nav { display: flex; flex-wrap: wrap; gap: .25rem; flex: 1; }
+.barra nav a { padding: .4rem .9rem; border-radius: 999px; text-decoration: none; color: #9db4d9; border: 1px solid transparent; transition: background .15s, color .15s, border-color .15s; }
+.barra nav a:hover { color: #fff; background: var(--azul-tenue); }
+.barra nav a[aria-current] { color: #fff; background: linear-gradient(180deg, var(--azul) 0%, var(--azul-oscuro) 100%); border-color: #60a5fa55; box-shadow: 0 4px 14px -4px rgba(59,130,246,.7); }
+.barra .usuario { display: flex; align-items: center; gap: .75rem; color: #9db4d9; }
+.barra .usuario a { color: #cfe0ff; text-decoration-color: #3b82f688; text-underline-offset: 3px; }
+.barra .usuario a:hover { color: #fff; }
+.barra form { margin: 0; }
+
+main { max-width: 1100px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+.encabezado { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 1.5rem; }
+.acciones { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+
+.btn { display: inline-block; padding: .55rem 1.2rem; border-radius: 999px; border: 1px solid #60a5fa66; color: #fff;
+       background: linear-gradient(180deg, var(--azul) 0%, var(--azul-oscuro) 100%); box-shadow: 0 4px 14px -6px rgba(59,130,246,.8);
+       font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; transition: transform .12s, box-shadow .15s, filter .15s, border-color .15s, background .15s; }
+.btn:hover { filter: brightness(1.12); box-shadow: 0 8px 20px -8px rgba(59,130,246,.95); transform: translateY(-1px); }
+.btn:active { transform: translateY(0); filter: brightness(.96); }
+.btn:focus-visible { outline: 2px solid var(--azul-claro); outline-offset: 2px; }
+.btn--sec { background: transparent; color: #cfe0ff; border-color: #2b4a85; box-shadow: none; }
+.btn--sec:hover { background: var(--azul-tenue); border-color: var(--azul-claro); color: #fff; box-shadow: none; filter: none; }
+.btn--chico { padding: .25rem .75rem; font-size: .85rem; }
+
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.tarjeta { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.1rem 1.25rem; }
+.tarjeta h3 { margin: 0 0 .35rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--suave); font-weight: 500; }
+.cifra { font-size: 1.6rem; font-weight: 700; margin: 0; }
+.positivo { color: var(--ok); } .negativo { color: var(--mal); }
+
+.tabla-caja { overflow-x: auto; border: 1px solid var(--borde); border-radius: var(--radio); background: var(--panel); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .65rem .9rem; text-align: left; border-bottom: 1px solid var(--borde); vertical-align: top; }
+th { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--suave); font-weight: 500; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.vacio { text-align: center; color: var(--suave); padding: 1.5rem; }
+
+.etiqueta { display: inline-block; padding: .1rem .6rem; border-radius: 999px; font-size: .75rem; border: 1px solid var(--borde); }
+.etiqueta--LIQUIDADO, .etiqueta--activo { color: var(--ok); border-color: #166534; }
+.etiqueta--PARCIAL { color: var(--aviso); border-color: #854d0e; }
+.etiqueta--PENDIENTE, .etiqueta--baja { color: var(--mal); border-color: #7f1d1d; }
+
+.panel { background: var(--panel); border: 1px solid var(--borde); border-radius: var(--radio); padding: 1.5rem; max-width: 560px; }
+.panel--ancho { max-width: none; }
+.campo { margin-bottom: 1rem; }
+.campo label { display: block; margin-bottom: .3rem; font-size: .85rem; color: var(--suave); }
+input, select { width: 100%; padding: .55rem .75rem; border-radius: 8px; border: 1px solid var(--borde); background: #0e0e11; color: var(--texto); font: inherit; }
+input[type=checkbox] { width: auto; margin-right: .5rem; }
+input:focus, select:focus { outline: none; border-color: var(--azul); box-shadow: 0 0 0 3px rgba(59,130,246,.3); }
+.ayuda { font-size: .8rem; color: var(--suave); margin: .25rem 0 0; }
+.error, .alerta--error { color: var(--mal); font-size: .85rem; margin: .25rem 0 0; }
+.alerta { padding: .75rem 1rem; border-radius: 8px; margin-bottom: 1rem; border: 1px solid var(--borde); }
+.alerta--error { border-color: #7f1d1d; background: #2a1215; font-size: inherit; }
+.alerta--success { border-color: #166534; background: #0f2a18; color: var(--ok); }
+.filtros { display: flex; flex-wrap: wrap; gap: 1rem; align-items: end; margin-bottom: 1.5rem; }
+.filtros .campo { margin: 0; } .filtros input, .filtros select { width: auto; }
+.centrado { min-height: 80vh; display: grid; place-items: center; }
+@media (max-width: 700px) { main { padding: 1.25rem 1rem 3rem; } .barra { padding: .75rem 1rem; } }

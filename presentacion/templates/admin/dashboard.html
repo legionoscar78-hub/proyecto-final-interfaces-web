@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load formato %}
+{% block titulo %}Tablero{% endblock %}
+{% block contenido %}
+  <div class="encabezado"><div><p class="eyebrow">Administración</p><h1>Tablero financiero</h1></div>
+    <div class="acciones"><a class="btn" href="{% url 'admin:pago_nuevo' %}">Registrar pago</a><a class="btn btn--sec" href="{% url 'admin:cortes' %}">Corte de caja</a></div></div>
+  <section class="tarjetas">
+    <article class="tarjeta"><h3>Total recaudado</h3><p class="cifra positivo">{{ total_recaudado|moneda }}</p></article>
+    <article class="tarjeta"><h3>Total gastado</h3><p class="cifra negativo">{{ total_gastado|moneda }}</p></article>
+    <article class="tarjeta"><h3>Saldo neto disponible</h3><p class="cifra">{{ saldo_neto|moneda }}</p></article>
+    <article class="tarjeta"><h3>Cargos con saldo</h3><p class="cifra">{{ cargos_abiertos }}</p></article>
+  </section>
+  <h2>Últimos pagos</h2>
+  <div class="tabla-caja"><table>
+    <thead><tr><th>Recibo</th><th>Fecha</th><th>Miembro</th><th class="num">Monto</th></tr></thead>
+    <tbody>{% for p in ultimos_pagos %}<tr><td><a href="{% url 'admin:recibo' p.id_pago %}">#{{ p.id_pago }}</a></td><td>{{ p.fecha_pago|date:"d/m/Y H:i" }}</td><td>{{ p.miembro }}</td><td class="num">{{ p.monto_total_recibido|moneda }}</td></tr>
+    {% empty %}<tr><td colspan="4" class="vacio">Sin pagos.</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <h2>Últimos egresos</h2>
+  <div class="tabla-caja"><table>
+    <thead><tr><th>Folio</th><th>Fecha</th><th>Concepto</th><th class="num">Monto</th></tr></thead>
+    <tbody>{% for e in ultimos_egresos %}<tr><td>#{{ e.id_egreso }}</td><td>{{ e.fecha_egreso|date:"d/m/Y H:i" }}</td><td>{{ e.concepto }}</td><td class="num">{{ e.monto|moneda }}</td></tr>
+    {% empty %}<tr><td colspan="4" class="vacio">Sin egresos.</td></tr>{% endfor %}</tbody>
+  </table></div>
+{% endblock %}

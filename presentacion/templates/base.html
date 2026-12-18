@@ -1,0 +1,37 @@
+{% load static formato %}<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titulo %}Inicio{% endblock %} · Control Asociación</title>
+  <link rel="stylesheet" href="{% static 'css/estilos.css' %}">
+</head>
+<body>
+{% if actor %}
+  <header class="barra">
+    <a class="marca" href="{% url 'inicio' %}">$ Control Asociación</a>
+    <nav aria-label="Navegación principal">
+      {% if actor.rol == "ADMIN" %}
+        <a href="{% url 'admin:dashboard' %}" {% if request.path == '/panel/' %}aria-current="page"{% endif %}>Tablero</a>
+        <a href="{% url 'admin:miembros' %}" {% if 'miembros' in request.path %}aria-current="page"{% endif %}>Miembros</a>
+        <a href="{% url 'admin:cargos' %}" {% if 'cargos' in request.path %}aria-current="page"{% endif %}>Cargos</a>
+        <a href="{% url 'admin:pagos' %}" {% if '/pagos' in request.path %}aria-current="page"{% endif %}>Pagos</a>
+        <a href="{% url 'admin:egresos' %}" {% if 'egresos' in request.path %}aria-current="page"{% endif %}>Egresos</a>
+        <a href="{% url 'admin:cortes' %}" {% if 'cortes' in request.path %}aria-current="page"{% endif %}>Corte de caja</a>
+      {% else %}
+        <a href="{% url 'portal:estado_cuenta' %}" {% if request.path == '/portal/' %}aria-current="page"{% endif %}>Mi estado de cuenta</a>
+        <a href="{% url 'portal:pagos' %}" {% if '/pagos' in request.path %}aria-current="page"{% endif %}>Mis pagos</a>
+      {% endif %}
+    </nav>
+    <div class="usuario">
+      <a href="{% url 'cambiar_password' %}" title="Cambiar mi contraseña">{{ actor.nombre_completo }}</a>
+      <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="btn btn--sec btn--chico" type="submit">Salir</button></form>
+    </div>
+  </header>
+{% endif %}
+  <main>
+    {% for m in messages %}<p class="alerta alerta--{{ m.level_tag }}" role="status">{{ m }}</p>{% endfor %}
+    {% block contenido %}{% endblock %}
+  </main>
+</body>
+</html>

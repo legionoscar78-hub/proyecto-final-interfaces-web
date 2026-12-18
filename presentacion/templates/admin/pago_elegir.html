@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block titulo %}Registrar pago{% endblock %}
+{% block contenido %}
+  <div class="encabezado"><div><p class="eyebrow">Administración</p><h1>Registrar pago</h1><p class="suave">Paso 1: ¿quién paga?</p></div></div>
+  <form method="get" class="panel">
+    <div class="campo"><label for="miembro">Miembro</label>
+      <select id="miembro" name="miembro" required><option value="">Selecciona…</option>{% for m in miembros %}<option value="{{ m.id_usuario }}">{{ m.numero_socio }} · {{ m.nombre_completo }}</option>{% endfor %}</select></div>
+    <div class="acciones"><button class="btn" type="submit">Continuar</button><a class="btn btn--sec" href="{% url 'admin:pagos' %}">Cancelar</a></div>
+  </form>
+{% endblock %}

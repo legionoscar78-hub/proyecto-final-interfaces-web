@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% load formato %}
+{% block titulo %}Cargos{% endblock %}
+{% block contenido %}
+  <div class="encabezado"><div><p class="eyebrow">Administración</p><h1>Cargos</h1></div>
+    <div class="acciones"><a class="btn" href="{% url 'admin:cuotas_generar' %}">Generar cuotas del mes</a><a class="btn btn--sec" href="{% url 'admin:cargo_extraordinario' %}">Cargo extraordinario</a></div></div>
+  <form method="get" class="filtros"><div class="campo"><label for="estatus">Estatus</label>
+    <select id="estatus" name="estatus"><option value="">Todos</option>{% for e in estatuses %}<option value="{{ e }}" {% if e == estatus %}selected{% endif %}>{{ e|etiqueta }}</option>{% endfor %}</select></div>
+    <button class="btn btn--sec" type="submit">Filtrar</button></form>
+  <div class="tabla-caja"><table>
+    <thead><tr><th>Miembro</th><th>Concepto</th><th>Emisión</th><th>Vence</th><th class="num">Total</th><th class="num">Pagado</th><th class="num">Saldo</th><th>Estatus</th></tr></thead>
+    <tbody>{% for c in cargos %}
+      <tr><td>{{ c.numero_socio }} · {{ c.nombre_completo }}</td><td>{{ c.concepto }}</td><td>{{ c.fecha_emision|date:"d/m/Y" }}</td><td>{{ c.fecha_vencimiento|date:"d/m/Y"|default:"—" }}</td>
+        <td class="num">{{ c.monto_total|moneda }}</td><td class="num">{{ c.monto_pagado|moneda }}</td><td class="num">{{ c.saldo_pendiente|moneda }}</td>
+        <td><span class="etiqueta etiqueta--{{ c.estatus }}">{{ c.estatus|etiqueta }}</span></td></tr>
+    {% empty %}<tr><td colspan="8" class="vacio">Sin cargos.</td></tr>{% endfor %}</tbody>
+  </table></div>
+{% endblock %}

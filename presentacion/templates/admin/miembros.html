@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% load formato %}
+{% block titulo %}Miembros{% endblock %}
+{% block contenido %}
+  <div class="encabezado"><div><p class="eyebrow">Administración</p><h1>Miembros</h1></div><a class="btn" href="{% url 'admin:miembro_nuevo' %}">Nuevo miembro</a></div>
+  <div class="tabla-caja"><table>
+    <thead><tr><th>Socio</th><th>Nombre</th><th>Correo</th><th class="num">Cuota mensual</th><th class="num">Adeudo</th><th>Estado</th><th></th></tr></thead>
+    <tbody>{% for m in miembros %}
+      <tr><td>{{ m.numero_socio }}</td><td>{{ m.nombre_completo }}</td><td>{{ m.correo }}</td><td class="num">{{ m.cuota_mensual_base|moneda }}</td>
+        <td class="num">{{ m.saldo_pendiente|moneda }}</td>
+        <td><span class="etiqueta etiqueta--{% if m.activo %}activo{% else %}baja{% endif %}">{% if m.activo %}Activo{% else %}Baja{% endif %}</span></td>
+        <td><a class="btn btn--sec btn--chico" href="{% url 'admin:miembro_editar' m.id_usuario %}">Editar</a></td></tr>
+    {% empty %}<tr><td colspan="7" class="vacio">Sin miembros.</td></tr>{% endfor %}</tbody>
+  </table></div>
+{% endblock %}

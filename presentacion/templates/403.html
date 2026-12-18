@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block titulo %}Acceso denegado{% endblock %}
+{% block contenido %}<div class="centrado"><div><p class="eyebrow">Error 403</p><h1>Acceso denegado</h1><p class="suave">No tienes permiso para ver esta página.</p><a class="btn" href="{% url 'inicio' %}">Ir al inicio</a></div></div>{% endblock %}

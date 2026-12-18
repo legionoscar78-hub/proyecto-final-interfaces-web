@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load formato %}
+{% block titulo %}Mis pagos{% endblock %}
+{% block contenido %}
+  <div class="encabezado"><div><p class="eyebrow">Portal del miembro</p><h1>Mis pagos y parcialidades</h1></div></div>
+  <div class="tabla-caja"><table>
+    <thead><tr><th>Recibo</th><th>Fecha y hora</th><th>Método</th><th>Referencia</th><th class="num">Total</th></tr></thead>
+    <tbody>{% for p in pagos %}
+      <tr><td><a href="{% url 'portal:recibo' p.id_pago %}">#{{ p.id_pago }}</a></td><td>{{ p.fecha_pago|date:"d/m/Y H:i" }}</td><td>{{ p.metodo_pago|etiqueta }}</td><td>{{ p.referencia|default:"—" }}</td><td class="num">{{ p.monto_total_recibido|moneda }}</td></tr>
+    {% empty %}<tr><td colspan="5" class="vacio">Aún no tienes pagos registrados.</td></tr>{% endfor %}</tbody>
+  </table></div>
+{% endblock %}

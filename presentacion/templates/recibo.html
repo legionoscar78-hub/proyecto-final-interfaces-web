@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load formato %}
+{% block titulo %}Recibo #{{ pago.id_pago }}{% endblock %}
+{% block contenido %}
+  <div class="encabezado"><div><p class="eyebrow">Recibo de ingreso</p><h1>Folio #{{ pago.id_pago }}</h1></div>
+    <a class="btn btn--sec" href="{% url volver %}">Volver</a></div>
+  <section class="tarjetas">
+    <article class="tarjeta"><h3>Miembro</h3><p>{{ pago.numero_socio }} · {{ pago.miembro }}</p></article>
+    <article class="tarjeta"><h3>Fecha y hora</h3><p>{{ pago.fecha_pago|date:"d/m/Y H:i:s" }}</p></article>
+    <article class="tarjeta"><h3>Método</h3><p>{{ pago.metodo_pago|etiqueta }}{% if pago.referencia %} · {{ pago.referencia }}{% endif %}</p></article>
+    <article class="tarjeta"><h3>Total recibido</h3><p class="cifra">{{ pago.monto_total_recibido|moneda }}</p></article>
+  </section>
+  <h2>Aplicado a (parcialidades)</h2>
+  <div class="tabla-caja"><table>
+    <thead><tr><th>Cargo</th><th>Estatus actual</th><th class="num">Abonado</th></tr></thead>
+    <tbody>{% for d in detalle %}<tr><td>{{ d.concepto }}</td><td><span class="etiqueta etiqueta--{{ d.estatus }}">{{ d.estatus|etiqueta }}</span></td><td class="num">{{ d.monto_abonado|moneda }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+  <p class="suave">Registrado por {{ pago.registrado_por_nombre }}. Los recibos son inmutables.</p>
+{% endblock %}

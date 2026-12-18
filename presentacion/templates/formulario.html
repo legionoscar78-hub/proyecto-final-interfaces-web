@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block contenido %}
+  <div class="encabezado"><div><h1>{{ titulo }}</h1>{% if descripcion %}<p class="suave">{{ descripcion }}</p>{% endif %}</div></div>
+  <form method="post" class="panel" novalidate>
+    {% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="alerta alerta--error" role="alert">{{ e }}</p>{% endfor %}
+    {% for campo in form %}
+      <div class="campo">
+        <label for="{{ campo.id_for_label }}">{{ campo.label }}</label>
+        {{ campo }}
+        {% if campo.help_text %}<p class="ayuda">{{ campo.help_text }}</p>{% endif %}
+        {% for e in campo.errors %}<p class="error">{{ e }}</p>{% endfor %}
+      </div>
+    {% endfor %}
+    {% if sugerencias %}<datalist id="lista-categorias">{% for s in sugerencias %}<option value="{{ s }}">{% endfor %}</datalist>{% endif %}
+    <div class="acciones"><button class="btn" type="submit">{{ boton }}</button><a class="btn btn--sec" href="{% url cancelar %}">Cancelar</a></div>
+  </form>
+{% endblock %}

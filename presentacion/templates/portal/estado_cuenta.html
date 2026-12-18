@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load formato %}
+{% block titulo %}Mi estado de cuenta{% endblock %}
+{% block contenido %}
+  <div class="encabezado"><div><p class="eyebrow">Portal del miembro</p><h1>Mi estado de cuenta</h1></div></div>
+  <section class="tarjetas">
+    <article class="tarjeta"><h3>Total cargado</h3><p class="cifra">{{ total_cargado|moneda }}</p></article>
+    <article class="tarjeta"><h3>Total pagado</h3><p class="cifra positivo">{{ total_pagado|moneda }}</p></article>
+    <article class="tarjeta"><h3>Saldo pendiente por liquidar</h3><p class="cifra {% if saldo_pendiente %}negativo{% endif %}">{{ saldo_pendiente|moneda }}</p></article>
+  </section>
+  <h2>Mis cuotas y cargos</h2>
+  <div class="tabla-caja"><table>
+    <thead><tr><th>Concepto</th><th>Tipo</th><th>Vence</th><th class="num">Total</th><th class="num">Abonado</th><th class="num">Saldo</th><th>Estatus</th></tr></thead>
+    <tbody>{% for c in cargos %}
+      <tr><td>{{ c.concepto }}</td><td>{{ c.tipo_cargo|etiqueta }}</td><td>{{ c.fecha_vencimiento|date:"d/m/Y"|default:"—" }}</td><td class="num">{{ c.monto_total|moneda }}</td>
+        <td class="num">{{ c.monto_pagado|moneda }}</td><td class="num">{{ c.saldo_pendiente|moneda }}</td><td><span class="etiqueta etiqueta--{{ c.estatus }}">{{ c.estatus|etiqueta }}</span></td></tr>
+    {% empty %}<tr><td colspan="7" class="vacio">Aún no tienes cargos.</td></tr>{% endfor %}</tbody>
+  </table></div>
+{% endblock %}

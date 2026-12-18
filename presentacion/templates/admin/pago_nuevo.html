@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load formato %}
+{% block titulo %}Registrar pago{% endblock %}
+{% block contenido %}
+  <div class="encabezado"><div><p class="eyebrow">Administración</p><h1>Pago de {{ miembro.nombre_completo }}</h1>
+    <p class="suave">Paso 2: captura cuánto abona a cada cargo (pago completo o parcialidad). Los campos vacíos se ignoran.</p></div></div>
+  <form method="post" class="panel panel--ancho" novalidate>
+    {% csrf_token %}
+    {% for e in form.non_field_errors %}<p class="alerta alerta--error" role="alert">{{ e }}</p>{% endfor %}
+    {% if cargos %}
+    <div class="tabla-caja"><table>
+      <thead><tr><th>Cargo</th><th>Vence</th><th class="num">Total</th><th class="num">Pagado</th><th class="num">Saldo</th><th>Abono</th></tr></thead>
+      <tbody>{% for c, campo in campos_abono %}
+        <tr><td>{{ c.concepto }}</td><td>{{ c.fecha_vencimiento|date:"d/m/Y"|default:"—" }}</td><td class="num">{{ c.monto_total|moneda }}</td><td class="num">{{ c.monto_pagado|moneda }}</td>
+          <td class="num">{{ c.saldo_pendiente|moneda }}</td><td>{{ campo }}{% for e in campo.errors %}<p class="error">{{ e }}</p>{% endfor %}</td></tr>
+      {% endfor %}</tbody>
+    </table></div><br>
+    <div class="filtros">
+      <div class="campo"><label for="{{ form.metodo_pago.id_for_label }}">{{ form.metodo_pago.label }}</label>{{ form.metodo_pago }}</div>
+      <div class="campo"><label for="{{ form.referencia.id_for_label }}">{{ form.referencia.label }}</label>{{ form.referencia }}{% for e in form.referencia.errors %}<p class="error">{{ e }}</p>{% endfor %}</div>
+    </div>
+    <div class="acciones"><button class="btn" type="submit">Registrar pago</button><a class="btn btn--sec" href="{% url 'admin:pago_nuevo' %}">Cambiar miembro</a></div>
+    {% else %}
+      <p class="suave">Este miembro no tiene cargos con saldo pendiente.</p><a class="btn btn--sec" href="{% url 'admin:pago_nuevo' %}">Elegir otro miembro</a>
+    {% endif %}
+  </form>
+{% endblock %}
